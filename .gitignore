@@ -44,13 +44,18 @@ Thumbs.db
 *.log
 
 # ===============================
-# Data & ML models (IMPORTANT)
+# DATA FILES
 # ===============================
+# Ignore all CSV files
 data/*.csv
-models/*.pkl
 
-# (Optional) Keep sample data
-!data/sample_data.csv
+# Allow ONLY the cleaned dataset needed for deployment
+!data/cleaned_weather_water_data.csv
+
+# ===============================
+# ML MODELS
+# ===============================
+models/*.pkl
 
 # ===============================
 # Environment / secrets
@@ -62,4 +67,3 @@ models/*.pkl
 # Cache folders
 # ===============================
 .cache/
-
