@@ -1,11 +1,10 @@
 # ===============================
-# Python cache files
+# Python bytecode & cache
 # ===============================
 __pycache__/
 *.py[cod]
 *.pyo
 *.pyd
-.Python
 
 # ===============================
 # Virtual environments
@@ -15,26 +14,20 @@ env/
 .venv/
 
 # ===============================
-# Jupyter / IPython
+# Jupyter notebooks
 # ===============================
 .ipynb_checkpoints/
-.profile_default/
-.ipython/
 
 # ===============================
-# Streamlit
+# Streamlit config
 # ===============================
 .streamlit/
 
 # ===============================
-# Operating System files
+# OS & editor junk
 # ===============================
 .DS_Store
 Thumbs.db
-
-# ===============================
-# IDE / Editor settings
-# ===============================
 .vscode/
 .idea/
 
@@ -44,26 +37,27 @@ Thumbs.db
 *.log
 
 # ===============================
-# DATA FILES
+# DATA FILES (DEPLOYMENT SAFE)
 # ===============================
-# Ignore all CSV files
+# Ignore raw / large CSVs
 data/*.csv
 
-# Allow ONLY the cleaned dataset needed for deployment
+# Allow cleaned dataset needed by the app
 !data/cleaned_weather_water_data.csv
 
 # ===============================
-# ML MODELS
+# ML MODELS (REQUIRED FOR APP)
 # ===============================
-models/*.pkl
+# Allow model files for deployment
+!models/*.pkl
 
 # ===============================
-# Environment / secrets
+# Secrets
 # ===============================
 .env
 .env.*
 
 # ===============================
-# Cache folders
+# Cache
 # ===============================
 .cache/
