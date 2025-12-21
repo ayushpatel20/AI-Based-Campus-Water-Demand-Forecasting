@@ -37,6 +37,7 @@ Thumbs.db
 *.log
 
 # ===============================
+<<<<<<< HEAD
 # DATA FILES (DEPLOYMENT SAFE)
 # ===============================
 # Ignore raw / large CSVs
@@ -44,6 +45,20 @@ data/*.csv
 
 # Allow cleaned dataset needed by the app
 !data/cleaned_weather_water_data.csv
+=======
+# DATA FILES
+# ===============================
+# Ignore all CSV files
+data/*.csv
+
+# Allow ONLY the cleaned dataset needed for deployment
+!data/cleaned_weather_water_data.csv
+
+# ===============================
+# ML MODELS
+# ===============================
+models/*.pkl
+>>>>>>> 5adcf4b87ea3ad686b9809779b8a2a25067bb9d8
 
 # ===============================
 # ML MODELS (REQUIRED FOR APP)
