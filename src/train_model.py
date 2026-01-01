@@ -1,39 +1,45 @@
+# train_model.py
 import pandas as pd
 import joblib
-from xgboost import XGBRegressor
-from sklearn.model_selection import train_test_split
-from sklearn.metrics import mean_absolute_error, mean_squared_error
+from sklearn.ensemble import RandomForestRegressor
 
-df = pd.read_csv("data/final_featured_data.csv")
+# ================= LOAD DATA =================
+df = pd.read_csv("data/cleaned_weather_water_data.csv")
+df["date"] = pd.to_datetime(df["date"])
 
-X = df.drop(columns=['usage_liters', 'date', 'zone_name'])
-y = df['usage_liters']
+# ================= FEATURE ENGINEERING =================
+df = df.sort_values("date")
 
-X = pd.get_dummies(X, columns=['zone'], drop_first=True)
+df["usage_lag_1"] = df["usage_liters"].shift(1)
+df["usage_lag_7"] = df["usage_liters"].shift(7)
+df["rolling_mean_7"] = df["usage_liters"].rolling(7).mean()
+df["rolling_mean_14"] = df["usage_liters"].rolling(14).mean()
 
-X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.2, shuffle=False
-)
+df["dayofweek"] = df["date"].dt.dayofweek
+df["month"] = df["date"].dt.month
 
-model = XGBRegressor(
+# Drop rows with NaNs from lag features
+df = df.dropna()
+
+# ================= PREPARE FEATURES =================
+X = df.drop(columns=["usage_liters", "date", "zone_name"])
+X = pd.get_dummies(X, columns=["zone"])
+
+y = df["usage_liters"]
+
+# ================= TRAIN MODEL =================
+model = RandomForestRegressor(
     n_estimators=300,
-    learning_rate=0.05,
-    max_depth=6,
-    subsample=0.8,
-    colsample_bytree=0.8,
-    random_state=42
+    max_depth=12,
+    random_state=42,
+    n_jobs=-1
 )
 
-model.fit(X_train, y_train)
+model.fit(X, y)
 
-y_pred = model.predict(X_test)
-
-print("MAE:", mean_absolute_error(y_test, y_pred))
-rmse = mean_squared_error(y_test, y_pred) ** 0.5
-print("RMSE:", rmse)
-
-
+# ================= SAVE MODEL =================
 joblib.dump(model, "models/water_demand_model.pkl")
-joblib.dump(X.columns.tolist(), "models/model_features.pkl")
+joblib.dump(list(X.columns), "models/model_features.pkl")
 
-print("Model saved successfully")
+print("✅ Model retrained successfully")
+print("Features used:", len(X.columns))
