@@ -65,3 +65,4 @@ smartCampusWaterManagement/
 ├── README.md
 └── .gitignore"# smartCampusWaterManagement" 
 "# smartCampusWaterManagement" 
+"# AI-Based-Campus-Water-Demand-Forecasting" 
